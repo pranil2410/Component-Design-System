@@ -1,0 +1,171 @@
+@import '../../styles/tokens';
+@import '../../styles/mixins';
+
+.toggleWrapper {
+  display: inline-flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  gap: $spacing-xs;
+}
+
+.container {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  cursor: pointer;
+  user-select: none;
+}
+
+.label-left {
+  flex-direction: row-reverse;
+}
+
+.inputContainer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.hiddenInput {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 1;
+
+  &:focus-visible + .customSwitch {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+  }
+}
+
+.customSwitch {
+  background-color: var(--neutral-300);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition-speed-normal);
+  position: relative;
+  display: inline-block;
+}
+
+.switchHandle {
+  background-color: var(--primary-contrast);
+  border-radius: var(--radius-pill);
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  transition: transform var(--transition-speed-normal);
+  box-shadow: var(--shadow-sm);
+}
+
+// Checked and Interactive styles
+.hiddenInput:checked + .customSwitch {
+  background-color: var(--primary-color);
+}
+
+.hiddenInput:hover:not(:disabled) + .customSwitch {
+  filter: brightness(0.95);
+}
+
+// Sizes
+.size-sm {
+  .customSwitch {
+    width: 34px;
+    height: 20px;
+  }
+  .switchHandle {
+    width: 16px;
+    height: 16px;
+  }
+  .hiddenInput:checked + .customSwitch .switchHandle {
+    transform: translateX(14px);
+  }
+  .labelText {
+    font-size: 0.875rem;
+  }
+}
+
+.size-md {
+  .customSwitch {
+    width: 44px;
+    height: 24px;
+  }
+  .switchHandle {
+    width: 20px;
+    height: 20px;
+  }
+  .hiddenInput:checked + .customSwitch .switchHandle {
+    transform: translateX(20px);
+  }
+  .labelText {
+    font-size: 0.9375rem;
+  }
+}
+
+.size-lg {
+  .customSwitch {
+    width: 58px;
+    height: 32px;
+  }
+  .switchHandle {
+    width: 28px;
+    height: 28px;
+  }
+  .hiddenInput:checked + .customSwitch .switchHandle {
+    transform: translateX(26px);
+  }
+  .labelText {
+    font-size: 1.0625rem;
+  }
+}
+
+// Label text
+.labelText {
+  color: var(--text-primary);
+}
+
+// Error state
+.hasError {
+  .customSwitch {
+    background-color: rgba(239, 68, 68, 0.2);
+    border: 1px solid var(--danger-color);
+  }
+
+  .hiddenInput:checked + .customSwitch {
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+  }
+
+  .labelText {
+    color: var(--danger-color);
+  }
+}
+
+.errorMessage {
+  font-size: 0.8125rem;
+  font-weight: $font-weight-medium;
+  color: var(--danger-color);
+}
+
+// Disabled state
+.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+
+  .hiddenInput {
+    cursor: not-allowed;
+  }
+
+  .customSwitch {
+    background-color: var(--neutral-200);
+  }
+
+  .hiddenInput:checked + .customSwitch {
+    background-color: var(--neutral-400);
+  }
+}
+
+[data-theme="dark"] .disabled .customSwitch {
+  background-color: var(--neutral-800);
+}

@@ -1,0 +1,144 @@
+@import '../../styles/tokens';
+@import '../../styles/mixins';
+
+.checkboxWrapper {
+  display: inline-flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  gap: $spacing-xs;
+}
+
+.container {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  cursor: pointer;
+  user-select: none;
+}
+
+.label-left {
+  flex-direction: row-reverse;
+}
+
+.inputContainer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.hiddenCheckbox {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 1;
+
+  &:focus-visible + .customCheckbox {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+  }
+}
+
+.customCheckbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-speed-fast);
+  color: var(--primary-contrast);
+
+  .checkIcon {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+// Checked and Indeterminate States
+.hiddenCheckbox:checked + .customCheckbox,
+.hiddenCheckbox:indeterminate + .customCheckbox {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.hiddenCheckbox:hover:not(:disabled) + .customCheckbox {
+  border-color: var(--neutral-400);
+}
+
+.hiddenCheckbox:checked:hover:not(:disabled) + .customCheckbox {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+// Label text
+.labelText {
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+// Error state
+.hasError {
+  .customCheckbox {
+    border-color: var(--danger-color);
+  }
+  
+  .hiddenCheckbox:checked + .customCheckbox {
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+  }
+
+  .labelText {
+    color: var(--danger-color);
+  }
+}
+
+.errorMessage {
+  font-size: 0.8125rem;
+  font-weight: $font-weight-medium;
+  color: var(--danger-color);
+}
+
+// Success state
+.hasSuccess {
+  .customCheckbox {
+    border-color: var(--success-color);
+  }
+  
+  .hiddenCheckbox:checked + .customCheckbox {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+  }
+}
+
+// Disabled state
+.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+
+  .hiddenCheckbox {
+    cursor: not-allowed;
+  }
+
+  .customCheckbox {
+    background-color: var(--neutral-100);
+    border-color: var(--border-color);
+  }
+
+  .hiddenCheckbox:checked + .customCheckbox {
+    background-color: var(--neutral-300);
+    border-color: var(--neutral-300);
+    color: var(--text-muted);
+  }
+}
+
+[data-theme="dark"] .disabled .customCheckbox {
+  background-color: var(--neutral-900);
+}

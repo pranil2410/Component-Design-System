@@ -1,0 +1,154 @@
+@import '../../styles/tokens';
+@import '../../styles/mixins';
+
+.radioWrapper {
+  display: inline-flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  gap: $spacing-xs;
+}
+
+.container {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  cursor: pointer;
+  user-select: none;
+}
+
+.label-left {
+  flex-direction: row-reverse;
+}
+
+.inputContainer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.hiddenRadio {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 1;
+
+  &:focus-visible + .customRadio {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+  }
+}
+
+.customRadio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  transition: all var(--transition-speed-fast);
+  position: relative;
+}
+
+.radioDot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--primary-contrast);
+  transform: scale(0);
+  transition: transform var(--transition-speed-fast);
+}
+
+// Active/Checked states
+.hiddenRadio:checked + .customRadio {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+
+  .radioDot {
+    transform: scale(1);
+  }
+}
+
+.hiddenRadio:hover:not(:disabled) + .customRadio {
+  border-color: var(--neutral-400);
+}
+
+.hiddenRadio:checked:hover:not(:disabled) + .customRadio {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+// Label text
+.labelText {
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+// Error state
+.hasError {
+  .customRadio {
+    border-color: var(--danger-color);
+  }
+  
+  .hiddenRadio:checked + .customRadio {
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+  }
+
+  .labelText {
+    color: var(--danger-color);
+  }
+}
+
+.errorMessage {
+  font-size: 0.8125rem;
+  font-weight: $font-weight-medium;
+  color: var(--danger-color);
+}
+
+// Success state
+.hasSuccess {
+  .customRadio {
+    border-color: var(--success-color);
+  }
+  
+  .hiddenRadio:checked + .customRadio {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+  }
+}
+
+// Disabled state
+.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+
+  .hiddenRadio {
+    cursor: not-allowed;
+  }
+
+  .customRadio {
+    background-color: var(--neutral-100);
+    border-color: var(--border-color);
+  }
+
+  .hiddenRadio:checked + .customRadio {
+    background-color: var(--neutral-300);
+    border-color: var(--neutral-300);
+    
+    .radioDot {
+      background-color: var(--text-muted);
+    }
+  }
+}
+
+[data-theme="dark"] .disabled .customRadio {
+  background-color: var(--neutral-900);
+}

@@ -1,0 +1,77 @@
+@import '../../styles/tokens';
+@import '../../styles/mixins';
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: $font-weight-semibold;
+  line-height: 1;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  user-select: none;
+}
+
+// Sizes
+.sm {
+  padding: 2px $spacing-sm;
+  font-size: 0.6875rem;
+}
+
+.md {
+  padding: 4px $spacing-md;
+  font-size: 0.75rem;
+}
+
+// Variants
+.primary {
+  &.solid { background-color: var(--primary-color); color: var(--primary-contrast); }
+  &.outline { background-color: transparent; color: var(--primary-color); border: 1px solid var(--primary-color); }
+  &.soft { background-color: rgba(99, 102, 241, 0.1); color: var(--primary-color); }
+}
+
+.secondary {
+  &.solid { background-color: var(--secondary-color); color: var(--secondary-contrast); }
+  &.outline { background-color: transparent; color: var(--secondary-color); border: 1px solid var(--secondary-color); }
+  &.soft { background-color: rgba(236, 72, 153, 0.1); color: var(--secondary-color); }
+}
+
+.neutral {
+  &.solid { background-color: var(--neutral-700); color: var(--neutral-50); }
+  &.outline { background-color: transparent; color: var(--neutral-600); border: 1px solid var(--neutral-300); }
+  &.soft { background-color: var(--neutral-100); color: var(--neutral-700); }
+}
+
+[data-theme="dark"] .neutral.soft {
+  background-color: var(--neutral-800);
+  color: var(--neutral-300);
+}
+[data-theme="dark"] .neutral.outline {
+  border-color: var(--neutral-700);
+  color: var(--neutral-400);
+}
+
+.success {
+  &.solid { background-color: var(--success-color); color: var(--success-contrast); }
+  &.outline { background-color: transparent; color: var(--success-color); border: 1px solid var(--success-color); }
+  &.soft { background-color: rgba(16, 185, 129, 0.1); color: var(--success-color); }
+}
+
+.warning {
+  &.solid { background-color: var(--warning-color); color: var(--warning-contrast); }
+  &.outline { background-color: transparent; color: var(--warning-color); border: 1px solid var(--warning-color); }
+  &.soft { background-color: rgba(245, 158, 11, 0.1); color: var(--warning-color); }
+}
+
+.danger {
+  &.solid { background-color: var(--danger-color); color: var(--danger-contrast); }
+  &.outline { background-color: transparent; color: var(--danger-color); border: 1px solid var(--danger-color); }
+  &.soft { background-color: rgba(239, 68, 68, 0.1); color: var(--danger-color); }
+}
+
+.info {
+  &.solid { background-color: var(--info-color); color: var(--info-contrast); }
+  &.outline { background-color: transparent; color: var(--info-color); border: 1px solid var(--info-color); }
+  &.soft { background-color: rgba(59, 130, 246, 0.1); color: var(--info-color); }
+}

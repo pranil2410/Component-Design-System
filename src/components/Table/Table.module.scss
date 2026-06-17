@@ -1,0 +1,116 @@
+@import '../../styles/tokens';
+@import '../../styles/mixins';
+
+.tableContainer {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--bg-card);
+  transition: border-color var(--transition-speed-normal);
+  
+  @include custom-scrollbar;
+}
+
+.bordered {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+}
+
+.th {
+  padding: $spacing-md $spacing-lg;
+  font-weight: $font-weight-semibold;
+  color: var(--text-secondary);
+  background-color: var(--neutral-50);
+  border-bottom: 1px solid var(--border-color);
+  user-select: none;
+}
+
+[data-theme="dark"] .th {
+  background-color: var(--neutral-900);
+}
+
+.sortableHeader {
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text-primary);
+    background-color: var(--neutral-100);
+  }
+}
+
+[data-theme="dark"] .sortableHeader:hover {
+  background-color: var(--neutral-950);
+}
+
+.thContent {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.sortIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.td {
+  padding: $spacing-md $spacing-lg;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-light);
+  line-height: 1.5;
+}
+
+.tr:last-child .td {
+  border-bottom: none;
+}
+
+// Striped styles
+.striped {
+  .tr:nth-child(even) {
+    background-color: var(--neutral-50);
+  }
+}
+
+[data-theme="dark"] .striped {
+  .tr:nth-child(even) {
+    background-color: var(--neutral-950);
+  }
+}
+
+// Hoverable row styles
+.hoverable {
+  .tr {
+    transition: background-color var(--transition-speed-fast);
+  }
+
+  .tr:hover {
+    background-color: var(--neutral-50);
+  }
+}
+
+[data-theme="dark"] .hoverable {
+  .tr:hover {
+    background-color: var(--neutral-900);
+  }
+}
+
+.noData {
+  padding: $spacing-2xl;
+  text-align: center;
+  color: var(--text-muted);
+}

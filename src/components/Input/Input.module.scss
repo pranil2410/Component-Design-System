@@ -1,0 +1,127 @@
+@import '../../styles/tokens';
+@import '../../styles/mixins';
+
+.container {
+  display: inline-flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  gap: $spacing-xs;
+  width: auto;
+}
+
+.fullWidth {
+  display: flex;
+  width: 100%;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: $font-weight-medium;
+  color: var(--text-secondary);
+  user-select: none;
+  cursor: pointer;
+}
+
+.inputWrapper {
+  display: flex;
+  position: relative;
+  align-items: center;
+  width: 100%;
+}
+
+.inputField {
+  width: 100%;
+  height: 40px;
+  padding: $spacing-sm $spacing-md;
+  font-size: 0.9375rem;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  transition: border-color var(--transition-speed-fast), box-shadow var(--transition-speed-fast);
+  outline: none;
+
+  &::placeholder {
+    color: var(--text-muted);
+  }
+
+  &:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+  }
+}
+
+// Icon layouts
+.hasLeftIcon .inputField {
+  padding-left: $spacing-3xl;
+}
+
+.hasRightIcon .inputField {
+  padding-right: $spacing-3xl;
+}
+
+.iconLeft,
+.iconRight {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.iconLeft {
+  left: $spacing-md;
+}
+
+.iconRight {
+  right: $spacing-md;
+}
+
+// Error state
+.hasError .inputField {
+  border-color: var(--danger-color);
+  
+  &:focus {
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15);
+  }
+}
+
+.errorMessage {
+  font-size: 0.8125rem;
+  font-weight: $font-weight-medium;
+  color: var(--danger-color);
+}
+
+// Success state
+.hasSuccess .inputField {
+  border-color: var(--success-color);
+  
+  &:focus {
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+  }
+}
+
+// Helper text
+.helperText {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+// Disabled state
+.disabled {
+  opacity: 0.6;
+  
+  .inputField {
+    background-color: var(--neutral-50);
+    cursor: not-allowed;
+  }
+}
+
+[data-theme="dark"] .disabled .inputField {
+  background-color: var(--neutral-900);
+}

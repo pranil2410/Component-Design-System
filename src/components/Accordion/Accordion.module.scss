@@ -1,0 +1,123 @@
+@import '../../styles/tokens';
+@import '../../styles/mixins';
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--bg-card);
+  font-family: var(--font-sans);
+}
+
+.accordionItem {
+  border-bottom: 1px solid var(--border-color);
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.header {
+  margin: 0;
+}
+
+.trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-lg $spacing-xl;
+  background: none;
+  border: none;
+  text-align: left;
+  font-weight: $font-weight-semibold;
+  color: var(--text-primary);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color var(--transition-speed-fast), color var(--transition-speed-fast);
+  outline: none;
+
+  &:hover:not(:disabled) {
+    background-color: var(--neutral-50);
+  }
+
+  &:focus-visible {
+    background-color: var(--neutral-100);
+    box-shadow: 0 0 0 2px var(--primary-color) inset;
+  }
+}
+
+[data-theme="dark"] {
+  .trigger:hover:not(:disabled) {
+    background-color: var(--neutral-900);
+  }
+  .trigger:focus-visible {
+    background-color: var(--neutral-800);
+  }
+}
+
+.titleText {
+  flex: 1;
+}
+
+.chevronIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--text-secondary);
+  transition: transform var(--transition-speed-normal);
+  margin-left: $spacing-md;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// Open State rotation
+.expanded {
+  .chevronIcon {
+    transform: rotate(180deg);
+  }
+
+  .trigger {
+    border-bottom: 1px solid var(--border-light);
+  }
+}
+
+.panel {
+  overflow: hidden;
+  background-color: var(--bg-card);
+  animation: slidePanelDown var(--transition-speed-normal) ease-out forwards;
+}
+
+.panelContent {
+  padding: $spacing-lg $spacing-xl;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+// Disabled state
+.disabled {
+  opacity: 0.5;
+  
+  .trigger {
+    cursor: not-allowed;
+  }
+}
+
+@keyframes slidePanelDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 1000px; // Arbitrary safe height
+  }
+}

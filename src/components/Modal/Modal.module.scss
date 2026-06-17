@@ -1,0 +1,126 @@
+@import '../../styles/tokens';
+@import '../../styles/mixins';
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: $z-index-modal;
+  padding: $spacing-lg;
+  animation: fadeIn var(--transition-speed-fast) ease-out forwards;
+}
+
+.modalContent {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  max-height: calc(100vh - 48px);
+  width: 100%;
+  position: relative;
+  outline: none;
+  animation: slideUp var(--transition-speed-normal) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+// Sizes
+.sm { max-width: 440px; }
+.md { max-width: 600px; }
+.lg { max-width: 800px; }
+.full {
+  max-width: calc(100vw - 32px);
+  height: calc(100vh - 32px);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-lg $spacing-xl;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.modalTitle {
+  font-size: 1.25rem;
+  font-weight: $font-weight-bold;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--text-secondary);
+  transition: background-color var(--transition-speed-fast), color var(--transition-speed-fast);
+  cursor: pointer;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background-color: var(--neutral-100);
+    color: var(--text-primary);
+  }
+}
+
+[data-theme="dark"] .closeBtn:hover {
+  background-color: var(--neutral-800);
+}
+
+.modalBody {
+  padding: $spacing-xl;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+
+  @include custom-scrollbar;
+}
+
+.modalFooter {
+  padding: $spacing-md $spacing-xl;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  background-color: rgba(0, 0, 0, 0.01);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+[data-theme="dark"] .modalFooter {
+  background-color: rgba(255, 255, 255, 0.01);
+}
+
+// Animations
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

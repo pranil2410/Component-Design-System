@@ -1,0 +1,106 @@
+// Toast System Styles
+@import 'tokens';
+@import 'mixins';
+
+.toast-container {
+  position: fixed;
+  bottom: $spacing-xl;
+  right: $spacing-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  z-index: $z-index-toast;
+  max-width: 380px;
+  width: calc(100vw - 48px);
+  pointer-events: none;
+}
+
+.toast-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md $spacing-lg;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+  gap: $spacing-md;
+  overflow: hidden;
+  transition: all var(--transition-speed-fast);
+}
+
+.toast-content {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  flex: 1;
+}
+
+.toast-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.toast-message {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: $font-weight-medium;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.toast-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0;
+  transition: color var(--transition-speed-fast);
+
+  &:hover {
+    color: var(--text-primary);
+  }
+}
+
+// Toast Types Theme Overrides
+.toast-success {
+  border-left: 4px solid var(--success-color);
+  .toast-icon { color: var(--success-color); }
+}
+
+.toast-error {
+  border-left: 4px solid var(--danger-color);
+  .toast-icon { color: var(--danger-color); }
+}
+
+.toast-warning {
+  border-left: 4px solid var(--warning-color);
+  .toast-icon { color: var(--warning-color); }
+}
+
+.toast-info {
+  border-left: 4px solid var(--info-color);
+  .toast-icon { color: var(--info-color); }
+}
+
+// Slide in animation
+@keyframes toastSlideIn {
+  from {
+    transform: translateY(24px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.toast-item.animate-slide-in {
+  animation: toastSlideIn var(--transition-speed-normal) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
